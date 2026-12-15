@@ -1,0 +1,28 @@
+# ABDUL MUIZZ FIZAL
+
+> Senior Software Engineer working on backend and AI systems. I build software I can defend in a design review, debug in production, and hand off without a walkthrough.
+
+Senior Software Engineer, backend (Python). About me: https://abdulmuizzf.github.io/#about.
+
+## Projects
+
+- [careers-ai](https://abdulmuizzf.github.io/articles/app.html): A career app that gets better the more you use it. It screens openings from career pages and job boards against what you're after, keeps your work journal, resumes and applications in one place, and turns your verdicts and edits into better filters and criteria for you to accept. The app improves its own code over time based on usage statistics and feedback. Built with Python, FastAPI, PostgreSQL, htmx, OpenRouter, Docker.
+- [quranic-names](https://abdulmuizzf.github.io/articles/quranic-name-finder.html): Built while choosing a name for my son. Describe the meaning you want in English; semantic search matches the closest Quranic root words, and a model suggests names grounded in them. Built with Python, FastAPI, PostgreSQL, pgvector, sentence-transformers, MCP. Code: https://github.com/abdulmuizzf/quranic-names
+
+## About me
+
+Currently, I develop the backend of an agentic recruitment automation platform at Impress AI. My work spans async AI evaluation pipelines and cost tracking, financial-grade identity integrations, and building internal tooling.
+
+Outside work, I build side projects to put what I'm learning into practice. quranic-names is where I worked through vector search and MCP. Right now, I'm building careers-ai to explore self-improving systems: software that adapts to a user's preferences over time and learns from usage patterns to improve its own code.
+
+The views on this site are my own.
+
+## Contact
+
+- [LinkedIn](https://linkedin.com/in/abdul-muizz)
+- [GitHub](https://github.com/abdulmuizzf)
+- [Contact form](https://abdulmuizzf.github.io/#contact): a form on the page that emails me.
+
+## Optional
+
+- [Atom feed](https://abdulmuizzf.github.io/feed.xml): the guides and notes as they're published

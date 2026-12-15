@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>quranic-names · ABDUL MUIZZ FIZAL</title>
+<meta name="description" content="Built while choosing a name for my son. Describe the meaning you want in English; semantic search matches the closest Quranic root words, and a model suggests names grounded in them.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="quranic-names · ABDUL MUIZZ FIZAL">
+<meta property="og:description" content="Built while choosing a name for my son. Describe the meaning you want in English; semantic search matches the closest Quranic root words, and a model suggests names grounded in them.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ABDUL MUIZZ FIZAL">
+<meta property="og:url" content="https://abdulmuizzf.github.io/articles/quranic-name-finder.html">
+<link rel="canonical" href="https://abdulmuizzf.github.io/articles/quranic-name-finder.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="preload" href="../assets/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../page.css">
+<link rel="alternate" type="application/atom+xml" href="../feed.xml" title="ABDUL MUIZZ FIZAL: writing">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="This site for language models">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the content</a>
+
+
+<header class="top">
+  <a class="mark" href="../index.html"><span class="sq" aria-hidden="true"></span>ABDUL MUIZZ FIZAL</a>
+</header>
+
+<main id="main">
+
+<article class="essay project">
+  <aside class="margin">
+    <p class="back"><a href="../index.html#projects">All projects</a></p>
+    <p class="kind">Project</p>
+    
+    
+  </aside>
+  <header class="col">
+    <h1>quranic-names</h1>
+    <p class="standfirst">Built while choosing a name for my son. Describe the meaning you want in English; semantic search matches the closest Quranic root words, and a model suggests names grounded in them.</p>
+  </header>
+  <div class="body col">
+  <p class="actions"><a class="button" href="https://github.com/abdulmuizzf/quranic-names">See the code on GitHub</a></p>
+
+<figure class="shot pair"><a href="../assets/shot-quranic-names-chat-start.webp"><span class="frame"><img src="../assets/shot-quranic-names-chat-start.webp" width="1072" height="1930" alt="Names by meaning, asked for &quot;a girl's name about light or guidance, short and easy to say in English&quot;: the first answers are Noor (light, radiance, a short name that is easy to say in English, unisex) and Nura (light, luminous and radiant, female), both from the root nun, waw, ra."></span></a><a href="../assets/shot-quranic-names-chat-end.webp"><span class="frame"><img src="../assets/shot-quranic-names-chat-end.webp" width="1072" height="1930" alt="The end of the same answer: Sami and Samawi from the root sin, mim, waw, then roots with a good meaning but no common name: kha, fa, fa (lightness, ease) and fa, qaf, ain (bright, vivid)."></span></a><figcaption>Names by meaning takes a request in your own words. The answer starts with names, each with its meaning, gender and root (left), and ends with roots that fit the meaning but carry no common name (right).</figcaption></figure>
+
+<p>Most people choose a name that sounds right in Arabic, then look up what it means. This app works the other way round: you start from the meaning you want, in English, and it finds the Quranic root words closest to it, then names that come from those roots. I built it for my own use first, then made it public in case it helps others.</p>
+<h2 id="what-it-does">What it does</h2>
+<ul>
+<li><strong>Names from any request.</strong> Describe what you want in your own words, such as "a girl's name about light or guidance, short and easy to say in English", and get names, each with its meaning, gender and root.</li>
+<li><strong>Root words by meaning, with no model.</strong> Each match shows the Arabic word, its transliteration, its meaning, the verse it appears in and how close it is.</li>
+<li><strong>The whole list in one go.</strong> Find a name from all 1,613 roots that can carry one, in a single run.</li>
+<li><strong>An MCP server,</strong> added mostly to learn how MCP works: a tool this simple doesn't gain much from it.</li>
+</ul>
+<figure class="shot narrow"><a href="../assets/shot-quranic-names-search.webp"><span class="frame" data-title="quranic-names · Root words"><img src="../assets/shot-quranic-names-search.webp" width="1444" height="1352" alt="A search for &quot;patience&quot;: the root sad, ba, ra, with five Quranic words from it, each with its Arabic, transliteration, meaning, verse and match, from 100% down to 93%."></span></a><figcaption>Root words: searching for "patience" finds the root ص ب ر and the words that come from it.</figcaption></figure>
+
+<h2 id="how-its-built">How it's built</h2>
+<p>The words come from the Quranic Arabic Corpus: 15,640 word forms, each with its root and its English meaning. Each meaning is embedded once with the open gte-large model and stored in PostgreSQL with pgvector. A search embeds the query the same way, finds the closest meanings by cosine distance and groups them by root, so each root ranks by its best-matching word.</p>
+<p>I chose gte-large after comparing five open embedding models and spaCy. A <a href="https://github.com/abdulmuizzf/quranic-names/blob/main/data/modeltest.py">test script</a> scores each one on 30 queries, from abstract ideas to everyday things: how close it puts each query to its meaning, and how far from wrong ones. An LLM, as judge, then rated how accurate each model's results were.</p>
+<p>Names come from a language model, through OpenRouter or a model on your own machine, given the closest roots and strict rules: valid derivations only, and meanings suitable for a child. Each response is validated before it reaches the page. Search works without a model key; only names need one.</p>
+<p>FastAPI, PostgreSQL with pgvector, SQLAlchemy and Alembic, sentence-transformers, FastMCP, and plain HTML, CSS and JavaScript.</p>
+<h2 id="sources">Sources</h2>
+<p>Word data from the <a href="http://corpus.quran.com">Quranic Arabic Corpus</a>, © Kais Dukes, 2009–2017, maintained by the quran.com team, under the GNU General Public License. The repository doesn't include the data; a script fetches it.</p>
+<p>Names are generated by a model and can be wrong. Check a name with a scholar or a reliable reference before choosing it.</p>
+  </div>
+</article>
+
+<dialog class="lightbox" aria-label="Screenshot">
+  <img alt="">
+  <div class="bar"><p class="caption"></p><form method="dialog"><button class="close">Close</button></form></div>
+</dialog>
+<script>
+/* Opens a screenshot large, in the reader's theme. Without this script, or without
+   <dialog>, the link opens the image itself. */
+(function () {
+  var box = document.querySelector("dialog.lightbox");
+  if (!box || !box.showModal) return;
+  var img = box.querySelector("img"), caption = box.querySelector(".caption");
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest(".shot a");
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    var shown = link.querySelector("img"), figure = link.closest("figure");
+    event.preventDefault();
+    img.src = shown.currentSrc || shown.src;
+    img.alt = shown.alt;
+    caption.textContent = figure.querySelector("figcaption") ? figure.querySelector("figcaption").textContent : "";
+    box.showModal();
+  });
+  box.addEventListener("click", function (event) { if (event.target !== box.querySelector(".close")) box.close(); });
+})();
+</script>
+
+
+</main>
+<footer class="foot">
+  <p>The views on this site are my own. <span class="then">· <a href="../llms.txt">llms.txt</a></span></p>
+</footer>
+</body>
+</html>
