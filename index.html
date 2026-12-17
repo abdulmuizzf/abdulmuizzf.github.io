@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="page.css">
 <link rel="alternate" type="application/atom+xml" href="feed.xml" title="ABDUL MUIZZ FIZAL: writing">
 <link rel="alternate" type="text/plain" href="llms.txt" title="This site for language models">
+<script data-goatcounter="https://abdulmuizzf.goatcounter.com/count" async src="assets/count.js"></script>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to the content</a>
@@ -32,7 +33,7 @@
 <section class="hello">
   <h1>ABDUL MUIZZ FIZAL</h1>
   <p class="lede">Senior Software Engineer working on backend and AI systems. I build software I can defend in a design review, debug in production, and hand off without a walkthrough.</p>
-  <p class="elsewhere"><a href="https://linkedin.com/in/abdul-muizz" rel="me">LinkedIn</a> · <a href="https://github.com/abdulmuizzf" rel="me">GitHub</a> · <a href="#contact">Contact</a></p>
+  <p class="elsewhere"><a href="https://linkedin.com/in/abdul-muizz" rel="me" data-goatcounter-click="linkedin">LinkedIn</a> · <a href="https://github.com/abdulmuizzf" rel="me" data-goatcounter-click="github">GitHub</a> · <a href="#contact">Contact</a></p>
 </section>
 
 <section class="sec" id="about">
@@ -61,7 +62,7 @@
       <a href="articles/quranic-name-finder.html">quranic-names</a>
       <p>Built while choosing a name for my son. Describe the meaning you want in English; semantic search matches the closest Quranic root words, and a model suggests names grounded in them.</p>
       <p class="meta">Python · FastAPI · PostgreSQL · pgvector · sentence-transformers · MCP</p>
-      <p class="more"><a href="articles/quranic-name-finder.html" aria-label="Read more about quranic-names">Read more</a> · <a href="https://github.com/abdulmuizzf/quranic-names" aria-label="The code for quranic-names">Code</a></p>
+      <p class="more"><a href="articles/quranic-name-finder.html" aria-label="Read more about quranic-names">Read more</a> · <a href="https://github.com/abdulmuizzf/quranic-names" aria-label="The code for quranic-names" data-goatcounter-click="code-quranic-name-finder">Code</a></p>
     </li>
     
   </ul>
@@ -118,6 +119,8 @@
         form.reset();
         button.disabled = false;
         status.textContent = form.dataset.sent;
+        /* A visit counter, when the site has one (count.js), counts the message too */
+        if (window.goatcounter && goatcounter.count) goatcounter.count({path: "contact-sent", title: "Contact form sent", event: true});
       })
       .catch(function () {
         button.disabled = false;
